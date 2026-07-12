@@ -1,0 +1,16 @@
+{
+  "name": "toollint-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lint tool-calling JSON schemas before a model sees them.",
+  "author": "Nora Bryant",
+  "license": "MIT",
+  "bin": {
+    "toollint": "src/cli.ts"
+  },
+  "scripts": {
+    "lint": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/"
+  }
+}
