@@ -36,6 +36,25 @@ test("flags a required name that no property declares", () => {
   assert.match(issue?.message ?? "", /event_id/);
 });
 
+test("warns once for a duplicate required name", () => {
+  const issues = lintTool(
+    {
+      name: "send_webhook",
+      description: "Deliver a webhook payload to a subscriber endpoint.",
+      input_schema: {
+        type: "object",
+        additionalProperties: false,
+        properties: { event_id: { type: "string" } },
+        required: ["event_id", "event_id"],
+      },
+    },
+    "inline#0",
+  );
+  const duplicates = issues.filter((issue) => issue.code === "duplicate-required");
+  assert.equal(duplicates.length, 1);
+  assert.equal(issues.filter((issue) => issue.code === "required-not-declared").length, 0);
+});
+
 test("warns when an object has properties but no required list", () => {
   const issues = lintTool(
     {
